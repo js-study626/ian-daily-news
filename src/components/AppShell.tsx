@@ -66,19 +66,21 @@ export function AppShell() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 print:bg-white pb-12 print:pb-0">
-      {/* Control Bar (hidden on print) */}
+    <div className="min-h-screen bg-slate-100 print:bg-white pb-10 print:pb-0">
       <header className="print:hidden sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-        <div className="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-block w-3.5 h-3.5 rounded-full bg-[#F4B700]" />
-            <span className="font-black text-slate-900 text-lg">
-              이안이의 하루한장 신문
-            </span>
+        <div className="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 space-y-2">
+          {/* Top Row: Title + Issue Selector */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="inline-block w-3 h-3 rounded-full bg-[#F4B700] shrink-0" />
+              <span className="font-black text-slate-900 text-base sm:text-lg">
+                이안이의 하루한장 신문
+              </span>
+            </div>
             <select
               value={selectedId}
               onChange={(e) => setSelectedId(e.target.value)}
-              className="ml-2 text-sm font-semibold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50"
+              className="w-full sm:w-auto max-w-full text-xs sm:text-sm font-semibold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 truncate"
             >
               {issues.map((it) => (
                 <option key={it.id} value={it.id}>
@@ -88,27 +90,28 @@ export function AppShell() {
             </select>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 border border-slate-300 rounded-lg px-2 py-1 bg-white">
-              <Calendar className="w-4 h-4 text-slate-500" />
+          {/* Bottom Row: Controls */}
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5 border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
+              <Calendar className="w-4 h-4 text-slate-500 shrink-0" />
               <input
                 type="date"
                 value={targetDate}
                 onChange={(e) => setTargetDate(e.target.value)}
-                className="text-sm outline-none"
+                className="text-xs sm:text-sm outline-none w-full min-w-0"
               />
             </div>
             <input
               type="text"
-              placeholder="주제 입력 (비우면 자동 선정)"
+              placeholder="주제 입력 (자동)"
               value={customTopic}
               onChange={(e) => setCustomTopic(e.target.value)}
-              className="text-sm border border-slate-300 rounded-lg px-3 py-1.5 w-48 outline-none focus:border-amber-500"
+              className="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 sm:flex-1 sm:min-w-[160px] outline-none focus:border-amber-500"
             />
             <button
               onClick={handleGenerate}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 bg-[#63B74B] hover:bg-green-600 disabled:opacity-60 text-white text-sm font-bold px-3.5 py-1.5 rounded-lg transition"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#63B74B] hover:bg-green-600 disabled:opacity-60 text-white text-xs sm:text-sm font-bold px-3 py-2 sm:py-1.5 rounded-lg transition"
             >
               {loading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -119,21 +122,22 @@ export function AppShell() {
             </button>
             <button
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold px-3.5 py-1.5 rounded-lg transition"
+              className="inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3 py-2 sm:py-1.5 rounded-lg transition"
             >
               <Printer className="w-4 h-4" />
               A4 2쪽 인쇄 / PDF
             </button>
           </div>
         </div>
+
         {errorMsg && (
-          <div className="max-w-5xl mx-auto px-4 pb-2 text-xs font-semibold text-red-600">
+          <div className="max-w-5xl mx-auto px-3 sm:px-4 pb-2 text-xs font-semibold text-red-600 break-keep">
             {errorMsg}
           </div>
         )}
       </header>
 
-      <main className="pt-6 print:pt-0">
+      <main className="pt-4 md:pt-6 print:pt-0">
         <NewspaperView issue={currentIssue} />
       </main>
     </div>
