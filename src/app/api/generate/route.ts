@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     const prompt = buildEditorialPrompt(dateIso, customTopic);
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents: prompt,
       config: {
         tools: [{ googleSearch: {} }],
